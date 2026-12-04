@@ -1,0 +1,735 @@
+/*
+  shared.css — loaded LAST on every page, after the page's own stylesheet.
+  Holds the pieces every page shares: layout width, nav, buttons, footer,
+  the home/projects sections and the case study additions.
+*/
+
+:root {
+    --purple: #5F259F;
+    --purple-dark: #4A1C7D;
+    --purple-tint: #E6D9EF;
+    --teal-dark: #10514A;
+    --text: #030106;
+    --text-secondary: #57505E;
+    --border-light: #E5E0EA;
+
+    --footer-bg: #1C1A1F;
+
+    /* Page side margin (5% each side), and the content width used
+       everywhere: 90% of the window, never wider than 1280px */
+    --gutter: 5vw;
+    --content: min(1280px, 90vw);
+}
+
+/* ---------- NAV ---------- */
+
+nav div.content {
+    width: var(--content);
+}
+
+/* Never let a nav link break onto two lines ("Borns Design") */
+ul#nav-links li a {
+    white-space: nowrap;
+}
+
+/* Contact button (opens the Cal.com booking popup) */
+ul#nav-links li a.nav-contact {
+    display: inline-block;
+    padding: 8px 20px;
+    margin: 24px 0;
+    border: 2px solid var(--purple);
+    border-radius: 4px;
+    color: #fff;
+    font-weight: 600;
+    background-color: var(--purple);
+}
+
+ul#nav-links li a.nav-contact:hover {
+    background-color: var(--purple-dark);
+    border-color: var(--purple-dark);
+    color: #fff;
+}
+
+/* Mobile menu: hide it fully until the hamburger opens it
+   (it used to slide up only 400px, not enough for four links) */
+@media only screen and (max-width: 899px) {
+    ul#nav-links {
+        transform: translateY(-150%);
+        visibility: hidden;
+    }
+
+    ul#nav-links.open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    ul#nav-links li {
+        width: var(--content);
+    }
+
+    ul#nav-links li a.nav-contact {
+        align-self: flex-start;
+    }
+}
+
+@media only screen and (min-width: 900px) {
+    /* Links size to their text instead of sharing a fixed 35% of the bar */
+    ul#nav-links {
+        width: auto;
+        gap: 40px;
+        margin-left: auto;
+    }
+
+    /* the hamburger wrapper is hidden on desktop; keep it from taking space */
+    div.content > div:last-child {
+        width: 0;
+        overflow: hidden;
+    }
+
+    ul#nav-links li {
+        width: auto;
+    }
+
+    ul#nav-links li a.nav-contact {
+        margin: 0;
+        padding: 8px 20px;
+    }
+
+    div#nav-logo {
+        width: auto;
+    }
+}
+
+/* ---------- BUTTONS ---------- */
+
+/* Outline button (same as the home page buttons) */
+a.project-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    margin: 16px auto;
+    border-radius: 4px;
+    background-color: #fff;
+    border: 2px solid var(--purple);
+    text-decoration: none;
+    font-size: 1.1em;
+    color: var(--purple);
+    font-weight: 600;
+}
+
+a.project-links:hover {
+    background-color: var(--purple-tint);
+}
+
+/* Filled purple button */
+a.project-links.btn-fill {
+    background-color: var(--purple);
+    color: #fff;
+}
+
+a.project-links.btn-fill:hover {
+    background-color: var(--purple-dark);
+    border-color: var(--purple-dark);
+}
+
+a.project-links:focus-visible,
+ul#nav-links li a.nav-contact:focus-visible,
+.site-footer a:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+/* ---------- LAYOUT WIDTH ---------- */
+
+.wrap,
+body:not(.case-study) h2.section-header,
+body:not(.case-study) div.container,
+body:not(.case-study) div.container-reverse {
+    width: var(--content);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Section titles (Project Highlights, Borns Design, Read More) */
+h2.section-header,
+.borns-text h2 {
+    font-size: clamp(1.875rem, 1.5rem + 1.1vw, 2.5rem);
+    line-height: 1.15em;
+}
+
+/* ---------- HOME: HERO ---------- */
+
+div#header-title {
+    width: var(--content);
+}
+
+/* Hero line: centered on the page, balanced so the lines come out close
+   to even. The balloon animation is absolutely positioned behind it on
+   the left, so it never pushes the text off center. */
+h1.welcome {
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
+    line-height: 1.2em;
+    max-width: 16em;
+    margin: 0 auto;
+    text-wrap: balance;
+}
+
+@media only screen and (max-width: 599px) {
+    h1.welcome {
+        text-align: center;
+    }
+}
+
+/* ---------- HOME: PROJECT HIGHLIGHTS ---------- */
+
+section#highlights {
+    width: 100%;
+    margin: auto;
+    padding-bottom: 32px;
+}
+
+section#highlights h2.section-header,
+section#borns-design h2.section-header,
+.read-more h2.section-header {
+    width: 100%;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+}
+
+.highlight-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.highlight-card img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    aspect-ratio: 1600 / 1138;
+    object-fit: cover;
+}
+
+/* App mockup art (greener, Gromm) is shown whole on a soft background */
+.highlight-card.is-contain img {
+    object-fit: contain;
+    background-color: #F3EEF6;
+    padding: 16px;
+}
+
+.highlight-card img + h3,
+.highlight-card img + p.cs-client {
+    padding-top: 24px;
+}
+
+.highlight-card p.cs-client + h3 {
+    padding-top: 0;
+}
+
+/* Pushes the button to the bottom so the cards line up */
+.highlight-card p:not(.cs-client) {
+    flex: 1;
+}
+
+.highlight-card a.project-links {
+    width: 100%;
+}
+
+.all-projects-link {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.all-projects-link a.project-links {
+    width: auto;
+    min-width: 260px;
+    padding: 16px 40px;
+}
+
+/* Phones: full-width button */
+@media only screen and (max-width: 599px) {
+    .all-projects-link a.project-links {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    .highlights-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+}
+
+@media only screen and (min-width: 1024px) {
+    .highlights-grid {
+        gap: 64px;
+    }
+}
+
+/* ---------- HOME: BORNS DESIGN SECTION ---------- */
+
+section#borns-design {
+    width: 100%;
+    margin: auto;
+    padding: 80px 0 32px 0;
+}
+
+.borns-row {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.borns-text h2 {
+    padding-top: 0;
+}
+
+.borns-text a.project-links {
+    width: auto;
+    display: inline-flex;
+    padding: 16px 40px;
+}
+
+.borns-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f3eef6;
+}
+
+.borns-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Pause / play control for the reel */
+.reel-toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #33184D;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.reel-toggle:hover {
+    background-color: #fff;
+}
+
+.reel-toggle:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+.reel-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+@media only screen and (min-width: 900px) {
+    .borns-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .borns-text {
+        width: 40%;
+    }
+
+    .borns-media {
+        width: 55%;
+    }
+}
+
+/* ---------- PROJECTS PAGE ---------- */
+
+/* Page header (Projects, About): large title lined up with the content,
+   with a light divider underneath */
+section.page-header {
+    width: 100%;
+    padding: 130px 0 0 0;
+}
+
+.page-header-inner {
+    width: var(--content);
+    margin: 0 auto;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+section.page-header h1 {
+    color: #241435;
+    font-weight: 400;
+    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    line-height: 1.05em;
+    margin: 0;
+}
+
+@media only screen and (min-width: 900px) {
+    section.page-header {
+        padding-top: 150px;
+    }
+
+    .page-header-inner {
+        padding-bottom: 40px;
+    }
+}
+
+section#projects-page {
+    width: 100%;
+    margin: auto;
+    padding-top: 16px;
+}
+
+/* About page: the bio sits just under the header, at the content width */
+section.page-header + section#bio-section {
+    margin-top: 48px;
+}
+
+section.page-header + section#bio-section div.bio-picture {
+    margin-top: 0;
+}
+
+@media only screen and (min-width: 900px) {
+    section.page-header + section#bio-section {
+        width: var(--content);
+        margin: 64px auto 0 auto;
+    }
+
+    section.page-header + section#bio-section div.bio {
+        margin: 0;
+    }
+}
+
+/* Hinge covers are full images, so round their corners like the highlights */
+img.project-screenshot.cover {
+    border-radius: 8px;
+}
+
+/* Overline above a project name (client) */
+p.cs-client {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 1em;
+    letter-spacing: 0;
+    text-transform: none;
+    padding-bottom: 0;
+}
+
+/* ---------- CASE STUDY PAGES ---------- */
+
+/* Text column: a little wider than before (was about 650px on desktop) */
+body.case-study header,
+body.case-study div.container,
+body.case-study .accordion {
+    width: min(800px, calc(100% - 2 * var(--gutter)));
+}
+
+/* Hinge case study header: more room between the parts */
+.hinge-cs header {
+    margin-top: 140px;
+}
+
+.hinge-cs div.case-study-image {
+    width: 100%;
+    margin-bottom: 32px;
+}
+
+.hinge-cs div.case-study-image img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.hinge-cs h2.case-study-name {
+    font-size: clamp(2.5rem, 1.9rem + 2vw, 3.5rem);
+    line-height: 1.1em;
+    padding: 4px 0 0 0;
+}
+
+.hinge-cs header h3.section-title {
+    padding-top: 40px;
+}
+
+.hinge-cs section ul,
+.hinge-cs section ol {
+    width: 92%;
+    margin: 4px auto 12px auto;
+}
+
+.hinge-cs section li {
+    font-size: 1.1em;
+    line-height: 1.65em;
+    margin: 8px 0;
+    color: var(--text);
+}
+
+figure.image-box {
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+figure.image-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+figure.image-box figcaption {
+    font-size: 0.95em;
+    line-height: 1.5em;
+    color: #4a4453;
+    text-align: center;
+    padding-top: 12px;
+    font-style: italic;
+}
+
+/* Dense dashboard screenshots: a bit wider than the text column */
+@media only screen and (min-width: 900px) {
+    figure.image-wide {
+        width: min(920px, calc(100vw - 2 * var(--gutter)));
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Read More: 3 other case studies, picked at random by js/site.js */
+section.read-more {
+    width: 100%;
+    padding: 72px 0 0 0;
+    border-top: 1px solid var(--border-light);
+    margin-top: 48px;
+}
+
+/* more room between the "Read More" title and the cards */
+section.read-more h2.section-header {
+    margin-bottom: 48px;
+}
+
+.read-more-grid > .highlight-card:nth-child(n+4) {
+    display: none;
+}
+
+.read-more .highlight-card h3 {
+    font-size: 1.4em;
+}
+
+@media only screen and (min-width: 768px) {
+    .read-more-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* two columns: show only 2 so the row stays even */
+    .read-more-grid > .highlight-card:nth-child(n+3) {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 1024px) {
+    .read-more-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .read-more-grid > .highlight-card:nth-child(3) {
+        display: flex;
+    }
+}
+
+/* ---------- FOOTER ---------- */
+
+footer.site-footer {
+    width: 100%;
+    margin-top: 96px;
+    background-color: var(--footer-bg);
+    color: #fff;
+    padding: 56px 0 32px 0;
+}
+
+.footer-inner {
+    width: var(--content);
+    margin: 0 auto;
+}
+
+.footer-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+    padding-bottom: 40px;
+}
+
+.footer-logo img {
+    width: 48px;
+    display: block;
+    /* images/lm-logo-light.svg: light version of the logo for the dark footer */
+}
+
+ul.footer-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 32px;
+}
+
+ul.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.05em;
+}
+
+ul.footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 28px;
+}
+
+p.footer-legal {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9em;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-social {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-social a {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-social img {
+    width: 16px;
+    filter: brightness(0) invert(1);
+    opacity: 0.6;
+}
+
+.footer-social a:hover img {
+    opacity: 1;
+}
+
+@media only screen and (min-width: 768px) {
+    .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+    }
+}
+
+/* ---------- PASSWORD-PROTECTED CASE STUDY ---------- */
+
+.cs-lock-form {
+    margin-top: 24px;
+}
+
+.cs-lock-form label {
+    display: block;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.cs-lock-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cs-lock-row input {
+    flex: 1 1 220px;
+    min-width: 0;
+    font: inherit;
+    font-size: 1.1em;
+    padding: 14px 16px;
+    border: 2px solid var(--border-light);
+    border-radius: 4px;
+    color: var(--text);
+}
+
+.cs-lock-row input:focus {
+    outline: none;
+    border-color: var(--purple);
+}
+
+.cs-lock-row button {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 14px 24px;
+    border: 2px solid var(--purple);
+    border-radius: 4px;
+    background-color: var(--purple);
+    color: #fff;
+    cursor: pointer;
+}
+
+.cs-lock-row button:hover {
+    background-color: var(--purple-dark);
+    border-color: var(--purple-dark);
+}
+
+.cs-lock-row button:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+.cs-lock-row button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.cs-lock-error {
+    color: #B3261E;
+    margin-top: 12px;
+}

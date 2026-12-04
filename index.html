@@ -15,11 +15,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" type="image/png" href="images/favicon.png" />
-    <title>Leah M's Portfolio</title>
+    <meta name="description" content="Product designer Leah Michalson makes complex tools feel simple, from Hinge Health&#x27;s care team products to design systems, prototypes and usability testing.">
+    <title>Leah Michalson | Product Designer, UX and Design Systems</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Leah Michalson">
+    <meta property="og:title" content="Leah Michalson | Product Designer, UX and Design Systems">
+    <meta property="og:description" content="Product designer Leah Michalson makes complex tools feel simple, from Hinge Health&#x27;s care team products to design systems, prototypes and usability testing.">
+    <meta property="og:url" content="https://www.leahmichalson.com/">
+    <meta property="og:image" content="https://www.leahmichalson.com/images/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Leah Michalson LM logo on a purple gradient over screens from her work">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="https://use.typekit.net/veh8ezl.css">
     <link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/normalize/6.0.0/normalize.css">
     <link rel="stylesheet" type="text/css" href="style.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" type="text/css" href="shared.css">
 
 </head>
 
@@ -30,23 +42,19 @@
     <nav class="navbar">
 
         <div class="content">
-            <div id="nav-logo"><a href="#"> <img src="images/lm-logo.svg" alt="logo"></a>
-                <!-- <h3>Leah Michalson</h3> -->
+            <div id="nav-logo"><a href="index.html"> <img src="images/lm-logo.svg" alt="Leah Michalson home"></a>
             </div>
             <ul id="nav-links">
-                <!-- <li class="close">&times;</li> -->
-                <li class="mobile-hover"><a href="#project-section" class="jumper active">Projects</a></li>
-
-                <li class="mobile-hover"><a href="./pages/about.html" class="jumper">About</a></li>
-                 <li class="mobile-hover"><a href="https://bornsdesign.com/" target="_blank">Borns Design</a></li>
-                <!-- <li class="mobile-hover"><a href="../images/leah-michalson-design-resume.pdf" target="_blank">Resume</a></li> -->
-                <!-- <li class="mobile-hover"><a href="./pages/connect.html" class="jumper">Connect</a></li> -->
+                <li class="mobile-hover"><a href="pages/projects.html" class="jumper">Projects</a></li>
+                <li class="mobile-hover"><a href="pages/about.html" class="jumper">About</a></li>
+                <li class="mobile-hover"><a href="https://bornsdesign.com/" target="_blank" rel="noopener">Borns Design</a></li>
+                <li class="mobile-hover"><a href="mailto:its.me@leahmichalson.com" class="nav-contact">Contact</a></li>
             </ul>
             <div>
-                <span class="mobile-btn">☰</span>
+                <span class="mobile-btn">&#9776;</span>
                 <span class="close">&times;</span>
             </div>
-            
+
         </div>
     </nav>
     <main>
@@ -68,102 +76,80 @@
 
         
 
-        <section id="project-section">
-            <h2 class="section-header">My projects</h2>
-            <!--Hinge health projects-->
-            <div class="container" data-aos="fade-down">
-                <div class="project-img">
-                    <img class="project-screenshot" src="images/hinge-health-project.svg" alt="hinge health screenshot">
+        <section id="highlights">
+            <div class="wrap">
+                <h2 class="section-header">Project Highlights</h2>
+                <div class="highlights-grid">
+                    <article class="highlight-card" data-aos="fade-down">
+                        <img src="images/hinge/cover-workflow-panel.webp" alt="Hinge Health workflow panel next to a member's pain history and messages" loading="lazy">
+                        <h3>Workflow Panel Template</h3>
+                        <p>A reusable workflow panel for Hinge Health's care team. It brought context, tasks and messages into one place and cut workflow completion time by 40%.</p>
+                        <a class="project-links" href="pages/hinge-workflow-panel.html">View Case Study</a>
+                    </article>
+                    <article class="highlight-card" data-aos="fade-down" data-aos-delay="100">
+                        <img src="images/hinge/cover-design-system.webp" alt="Hinge Health care team dashboard built with the new design system" loading="lazy">
+                        <h3>Design System Kick-off</h3>
+                        <p>Research and testing that chose MUI as the foundation for one design system across Hinge Health's internal care team products.</p>
+                        <a class="project-links" href="pages/hinge-design-system.html">View Case Study</a>
+                    </article>
                 </div>
-                <div class="project-info">
-                    <h3>Hinge Health Projects</h3>
-                    <p>I collaborated with the product and care teams to revamp Hinge Health's internal tools and workflows, enabling PTs, health coaches, and nurse practitioners to offer top-quality care. 
-                    </p>
-                    <a class="project-links" href="https://leahmichalson.myportfolio.com/hinge-health-projects" target="_blank">View Case Studies</a>
-                </div>
-            </div>
-                        <!--                Freelance-->
-            <div class="container-reverse" data-aos="fade-down">
-                <div class="project-info">
-                    <h3>Borns Design</h3>
-                    <p>I started my own web design company. Check out those projects here.
-                    </p>
-                    <a class="project-links" href="https://bornsdesign.com/" target="_blank">Go to bornsdesign.com</a>
-                </div>
-                <div class="project-img">
-                    <img class="project-screenshot" src="images/borns-final-website.svg" alt="borns website screenshot">
+                <div class="all-projects-link">
+                    <a class="project-links btn-fill" href="pages/projects.html">View All Projects</a>
                 </div>
             </div>
-                        <!--                greener-->
-                        <div class="container" data-aos="fade-down">
-                            <div class="project-img">
-                                <img class="project-screenshot" src="images/greener-project-2.svg" alt="bus spot screenshot">
-                            </div>
-                            <div class="project-info">
-                                <h3>greener&trade;</h3>
-                                <!-- <div class="tech-image">
-                                    <img src="images/invision.svg" alt="invision">
-                                    <img src="images/figma.svg" alt="figma">
-                                </div> -->
-                                <p>Greener makes sustainable practices fun by earning points and getting rewards for incorporating
-                                    responsible habits into your life.
-                                </p>
-                                <a class="project-links" href="./pages/greener.html">View Case Study</a>
-                            </div>
-                        </div>
-            <!--                GROMM-->
-            <div class="container-reverse" data-aos="fade-down">
-                <div class="project-info">
-                    <h3>Gromm&trade;</h3>
-                    <!-- <div class="tech-image">
-                        <img src="images/adobexd.svg" alt="adobe xd">
-                        <img src="images/figma.svg" alt="figma">
-                    </div> -->
-                    <p>Gromm is a streamlined platform for Left Coast Bicycles, a mobile bike repair company. It will
-                        allow their clients to schedule, get reminders and pay for mobile bike repair all in one place.
-                    </p>
-                    <a class="project-links" href="./pages/gromm.html">View Case Study</a>
+        </section>
+
+        <section id="borns-design">
+            <div class="wrap borns-row">
+                <div class="borns-text" data-aos="fade-down">
+                    <h2>Borns Design</h2>
+                    <p>I also run Borns Design, my own studio that designs and builds websites and apps for small businesses. See recent client work and case studies on the Borns Design site.</p>
+                    <a class="project-links" href="https://bornsdesign.com/" target="_blank" rel="noopener">Visit bornsdesign.com</a>
                 </div>
-                <div class="project-img">
-                    <img class="project-screenshot" src="images/gromm-project.svg" alt="gromm screenshot">
+                <div class="borns-media" data-aos="fade-down">
+                    <video id="borns-reel" muted loop playsinline preload="metadata"
+                        poster="video/borns-design-reel-poster.webp"
+                        aria-label="Highlight reel of Borns Design client websites and apps">
+                        <source src="video/borns-design-reel.webm" type="video/webm">
+                        <source src="video/borns-design-reel.mp4" type="video/mp4">
+                    </video>
+                    <button class="reel-toggle" type="button" aria-label="Pause video">
+                        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+                    </button>
                 </div>
             </div>
-
-
-
-            <!--                Bus Spot-->
-            <!-- <div class="container-reverse" data-aos="fade-down">
-                <div class="project-info">
-                    <h3>Bus Spot&trade;</h3>
-                    <div class="tech-image">
-                        <img src="images/adobexd.svg" alt="adobe xd">
-                        <img src="images/figma.svg" alt="figma">
-                    </div>
-                    <p>Bus Spot is a transit scheduling app that makes it easy for riders to visually locate their bus
-                        and reduce unexpected runs to the bus stop.
-                    </p>
-                    <a class="project-links" href="./pages/bus-spot.html">View Case Study</a>
-                </div>
-                <div class="project-img">
-                    <img class="project-screenshot" src="images/bus-spot-project-2.svg" alt="bus spot screenshot">
-                </div>
-            </div> -->
         </section>
         <div class="overlay"></div>
     </main>
 
-    <footer>
-        <div id="social-img">
-            <a href="https://www.linkedin.com/in/leahmichalson/" target="_blank"><img class="social-button"
-                    src="../images/linkedIn-icon.svg" alt="linkedIn logo"></a>
-            <a href="mailto:its.me@leahmichalson.com"><img class="social-button" src="../images/mail-icon.svg" alt="email image"></a>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <a class="footer-logo" href="index.html"><img src="images/lm-logo-light.svg" alt="Leah Michalson home"></a>
+                <ul class="footer-links">
+                    <li><a href="pages/projects.html">Projects</a></li>
+                    <li><a href="pages/about.html">About</a></li>
+                    <li><a href="https://bornsdesign.com/" target="_blank" rel="noopener">Borns Design</a></li>
+                    <li><a href="mailto:its.me@leahmichalson.com" class="js-contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-legal">&copy; <span class="js-year">2026</span> Leah Michalson. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/leahmichalson/" target="_blank" rel="noopener"><img src="images/linkedIn-icon.svg" alt="LinkedIn"></a>
+                    <a href="mailto:its.me@leahmichalson.com"><img src="images/mail-icon.svg" alt="Email Leah"></a>
+                </div>
+            </div>
         </div>
-        <p class="footer-credit">Designed and Coded by Leah M.</p>
     </footer>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
     <script src="js/bodymovin.js"></script>
     <script src="js/home-animation.js"></script>
     <script src="script.js" type="text/javascript"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/reel.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init();
