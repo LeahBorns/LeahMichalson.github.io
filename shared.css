@@ -202,42 +202,163 @@ section#borns-design h2.section-header,
     gap: 56px;
 }
 
+/* Project cards (Home highlights, Read More). The whole card is the
+   link: the "Read Case Study" link stretches over the card (a::after). */
 .highlight-card {
+    position: relative;
     display: flex;
     flex-direction: column;
 }
 
-.highlight-card img {
+/* Image clipped to its rounded frame so it can grow on hover */
+.highlight-card .card-media {
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.highlight-card .card-media img {
     width: 100%;
     display: block;
-    border-radius: 8px;
     aspect-ratio: 1600 / 1138;
     object-fit: cover;
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.highlight-card:hover .card-media img,
+.highlight-card:focus-within .card-media img {
+    transform: scale(1.05);
 }
 
 /* App mockup art (greener, Gromm) is shown whole on a soft background */
-.highlight-card.is-contain img {
-    object-fit: contain;
+.highlight-card.is-contain .card-media {
     background-color: #F3EEF6;
+}
+
+.highlight-card.is-contain .card-media img {
+    object-fit: contain;
     padding: 16px;
 }
 
-.highlight-card img + h3,
-.highlight-card img + p.cs-client {
+/* Text column; the description grows so the links line up across cards */
+.highlight-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     padding-top: 24px;
 }
 
-.highlight-card p.cs-client + h3 {
-    padding-top: 0;
-}
-
-/* Pushes the button to the bottom so the cards line up */
-.highlight-card p:not(.cs-client) {
+.highlight-card .card-body p:not(.cs-client) {
     flex: 1;
 }
 
-.highlight-card a.project-links {
-    width: 100%;
+a.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 8px 0;
+    font-size: 1.1em;
+    color: var(--purple);
+    text-decoration: none;
+}
+
+a.card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+a.card-link .card-arrow {
+    flex: none;
+    transition: transform 200ms ease-out;
+}
+
+.highlight-card:hover a.card-link .card-arrow,
+a.card-link:focus-visible .card-arrow {
+    transform: translateX(4px);
+}
+
+.highlight-card:hover a.card-link {
+    color: var(--purple-dark);
+}
+
+a.card-link:focus-visible {
+    outline: none;
+}
+
+a.card-link:focus-visible::after {
+    outline: 3px solid var(--purple);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+/* Projects page rows: same text link, the whole row is clickable */
+#projects-page div.container,
+#projects-page div.container-reverse {
+    position: relative;
+}
+
+#projects-page div.project-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#projects-page div.project-img:has(.cover) {
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+#projects-page img.project-screenshot {
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+#projects-page div:hover > div.project-img img.project-screenshot,
+#projects-page div:focus-within > div.project-img img.project-screenshot {
+    transform: scale(1.05);
+}
+
+#projects-page div:hover > div.project-info a.card-link .card-arrow {
+    transform: translateX(4px);
+}
+
+#projects-page div:hover > div.project-info a.card-link {
+    color: var(--purple-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #projects-page img.project-screenshot {
+        transition: none;
+    }
+
+    #projects-page div:hover > div.project-img img.project-screenshot,
+    #projects-page div:focus-within > div.project-img img.project-screenshot {
+        transform: none;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .highlight-card .card-media img,
+    a.card-link .card-arrow {
+        transition: none;
+    }
+
+    .highlight-card:hover .card-media img,
+    .highlight-card:focus-within .card-media img {
+        transform: none;
+    }
 }
 
 .all-projects-link {
