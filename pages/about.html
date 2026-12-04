@@ -14,11 +14,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" type="image/png" href="../images/favicon.png" />
-    <title>About Leah M</title>
+    <meta name="description" content="Product designer with a science degree and an MBA in Sustainable Business, Leah Michalson has designed for Hinge Health, moovel and small businesses.">
+    <title>About Leah Michalson | Product Designer</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Leah Michalson">
+    <meta property="og:title" content="About Leah Michalson | Product Designer">
+    <meta property="og:description" content="Product designer with a science degree and an MBA in Sustainable Business, Leah Michalson has designed for Hinge Health, moovel and small businesses.">
+    <meta property="og:url" content="https://www.leahmichalson.com/pages/about.html">
+    <meta property="og:image" content="https://www.leahmichalson.com/images/og/about.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Leah Michalson LM logo on a purple background">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="https://use.typekit.net/veh8ezl.css">
     <link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/normalize/6.0.0/normalize.css">
     <link rel="stylesheet" type="text/css" href="about.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" type="text/css" href="../shared.css">
 </head>
 
 <body>
@@ -26,22 +38,27 @@
     <nav class="navbar">
 
         <div class="content">
-            <div id="nav-logo"><a href="../index.html"> <img src="../images/lm-logo.svg" alt="logo"></a>
+            <div id="nav-logo"><a href="../index.html"> <img src="../images/lm-logo.svg" alt="Leah Michalson home"></a>
             </div>
             <ul id="nav-links">
-                <li class="mobile-hover"><a href="../index.html#project-section" class="jumper">Projects</a></li>
-                <li class="mobile-hover"><a href="./about.html" class="jumper active">About</a></li>
-                 <li class="mobile-hover"><a href="https://bornsdesign.com/" target="_blank">Borns Design</a></li>
-                <!-- <li class="mobile-hover"><a href="../images/leah-michalson-design-resume.pdf" target="_blank">Resume</a></li> -->
+                <li class="mobile-hover"><a href="projects.html" class="jumper">Projects</a></li>
+                <li class="mobile-hover"><a href="about.html" class="jumper active">About</a></li>
+                <li class="mobile-hover"><a href="https://bornsdesign.com/" target="_blank" rel="noopener">Borns Design</a></li>
+                <li class="mobile-hover"><a href="mailto:its.me@leahmichalson.com" class="nav-contact">Contact</a></li>
             </ul>
             <div>
-                <span class="mobile-btn">☰</span>
+                <span class="mobile-btn">&#9776;</span>
                 <span class="close">&times;</span>
             </div>
-            
+
         </div>
     </nav>
     <main>
+        <section class="page-header">
+            <div class="page-header-inner">
+                <h1>About</h1>
+            </div>
+        </section>
 
         <section id="bio-section" data-aos="fade-left">
             <div class="bio">
@@ -54,23 +71,37 @@
                 <p>I believe design is a vehicle for change: when done well, it educates, inspires, and encourages curiosity. As my dad used to say each morning before school: “Learn lots, fill your head with knowledge, and ask three questions.”</p>
             </div>
 
-            <div class="bio-picture"> <img src="../images/about-me-balloon-small.png" srcset="../images/about-me-balloon-small.png 1x, ../images/about-me-balloon-big.png 2x" style="max-width: 500px" alt="pictures of Leah">
+            <div class="bio-picture"> <img src="../images/about-me-balloon-small.webp" srcset="../images/about-me-balloon-small.webp 1x, ../images/about-me-balloon-big.webp 2x" style="max-width: 500px" alt="pictures of Leah">
                 <!-- <a class="resume-button" href="../images/leah-michalson-design-resume.pdf" target="_blank">Resumé</a> -->
             </div>
         </section>
         <div class="overlay"></div>
     </main>
 
-    <footer>
-        <div id="social-img">
-            <a href="https://www.linkedin.com/in/leahmichalson/" target="_blank"><img class="social-button"
-                    src="../images/linkedIn-icon.svg" alt="linkedIn logo"></a>
-            <a href="mailto:its.me@leahmichalson.com"><img class="social-button" src="../images/mail-icon.svg" alt="email image"></a>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <a class="footer-logo" href="../index.html"><img src="../images/lm-logo-light.svg" alt="Leah Michalson home"></a>
+                <ul class="footer-links">
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="https://bornsdesign.com/" target="_blank" rel="noopener">Borns Design</a></li>
+                    <li><a href="mailto:its.me@leahmichalson.com" class="js-contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-legal">&copy; <span class="js-year">2026</span> Leah Michalson. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/leahmichalson/" target="_blank" rel="noopener"><img src="../images/linkedIn-icon.svg" alt="LinkedIn"></a>
+                    <a href="mailto:its.me@leahmichalson.com"><img src="../images/mail-icon.svg" alt="Email Leah"></a>
+                </div>
+            </div>
         </div>
-        <p class="footer-credit">Designed and Coded by Leah M.</p>
     </footer>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
     <script src="../script.js" type="text/javascript"></script>
+    <script src="../js/contact.js"></script>
+    <script src="../js/site.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init();
